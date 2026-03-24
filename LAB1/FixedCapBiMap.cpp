@@ -20,7 +20,7 @@ FixedCapBiMap::~FixedCapBiMap() {
 }
 
 bool FixedCapBiMap::add(TKey c, TValue v){
-    //Add
+    //Add O(n)
 
     if (isFull()) {
         throw std::exception();
@@ -41,7 +41,7 @@ bool FixedCapBiMap::add(TKey c, TValue v){
 }
 
 ValuePair FixedCapBiMap::search(TKey c) const{
-    //Search
+    //Search  O(n)
 
     TValue first = NULL_TVALUE, second = NULL_TVALUE;
 
@@ -57,7 +57,7 @@ ValuePair FixedCapBiMap::search(TKey c) const{
 }
 
 bool FixedCapBiMap::remove(TKey c, TValue v){
-    //Remove
+    //Remove  O(n)
 
     for(int i = 0; i < mapSize; i++)
         if (elements[i].first == c && elements[i].second == v) {
@@ -71,25 +71,25 @@ bool FixedCapBiMap::remove(TKey c, TValue v){
 
 
 int FixedCapBiMap::size() const {
-    //Size
+    //Size O(1)
 
     return this->mapSize;
 }
 
 bool FixedCapBiMap::isEmpty() const{
-    //IsEmpty
+    //IsEmpty O(1)
 
     return this->mapSize == 0;
 }
 
 bool FixedCapBiMap::isFull() const {
-    //IsFull
+    //IsFull O(1)
 
     return this->mapSize == capacity;
 }
 
 FixedCapBiMapIterator FixedCapBiMap::iterator() const {
-    //Iterator
+    //Iterator O(1)
 
     return FixedCapBiMapIterator(*this);
 }
