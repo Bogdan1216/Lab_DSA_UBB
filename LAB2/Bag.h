@@ -10,6 +10,14 @@ class Bag {
 
 private:
 	//TODO - Representation
+	TElem* uniqueElements;// unique elements array  (U)
+	int* positions;// indices in uniqueElements (P)
+
+	int uniqueSize; // number of unique elements
+	int uniqueCapacity; // unique array capacity
+
+	int positionsSize; // total number of occurrences
+	int positionsCapacity;// positions array capacity
 
 
 	//DO NOT CHANGE THIS PART

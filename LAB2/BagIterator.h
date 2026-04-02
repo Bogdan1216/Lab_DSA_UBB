@@ -8,6 +8,7 @@ class BagIterator
 private:
 	const Bag& bag;
 	//TODO  - Representation
+	int currentPosition;
 
 	BagIterator(const Bag& c);
 public:
