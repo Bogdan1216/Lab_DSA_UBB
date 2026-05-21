@@ -4,9 +4,9 @@
 
 IteratedList::IteratedList() {
 	//TODO - Implementation
-	// Best case: Θ(capacity)
-	// Worst case: Θ(capacity)
-	// Total complexity: Θ(capacity)
+	// Best case: Theta(capacity)
+	// Worst case: Theta(capacity)
+	// Total complexity: O(capacity)
 	this->capacity = 10;
 	this->elems = new TElem[this->capacity];
 	this->next = new int[this->capacity];
@@ -23,9 +23,9 @@ IteratedList::IteratedList() {
 
 
 void IteratedList::resize() {
-	// Best case: Θ(capacity)
-	// Worst case: Θ(capacity)
-	// Total complexity: Θ(capacity)
+	// Best case: Theta(capacity)
+	// Worst case: Theta(capacity)
+	// Total complexity: O(capacity)
 	int oldCapacity = this->capacity;
 	int newCapacity = this->capacity * 2;
 
@@ -52,8 +52,8 @@ void IteratedList::resize() {
 }
 
 int IteratedList::allocatePosition() {
-	// Best case: Θ(1)
-	// Worst case: Θ(capacity) - resize is needed
+	// Best case: Theta(1)
+	// Worst case: Theta(capacity) - resize is needed
 	// Total complexity: O(capacity)
 	if (this->firstEmpty == -1) {
 		this->resize();
@@ -66,41 +66,41 @@ int IteratedList::allocatePosition() {
 }
 
 void IteratedList::freePosition(int position) {
-	// Best case: Θ(1)
-	// Worst case: Θ(1)
-	// Total complexity: Θ(1)
+	// Best case: Theta(1)
+	// Worst case: Theta(1)
+	// Total complexity: O(1)
 	this->next[position] = this->firstEmpty;
 	this->firstEmpty = position;
 }
 
 int IteratedList::size() const {
 	//TODO - Implementation
-	// Best case: Θ(1)
-	// Worst case: Θ(1)
-	// Total complexity: Θ(1)
+	// Best case: Theta(1)
+	// Worst case: Theta(1)
+	// Total complexity: O(1)
 	return this->listSize;
 }
 
 bool IteratedList::isEmpty() const {
 	//TODO -  Implementation
-	// Best case: Θ(1)
-	// Worst case: Θ(1)
-	// Total complexity: Θ(1)
+	// Best case: Theta(1)
+	// Worst case: Theta(1)
+	// Total complexity: O(1)
 	return this->listSize == 0;
 }
 
 ListIterator IteratedList::first() const {
-	// Best case: Θ(1)
-	// Worst case: Θ(1)
-	// Total complexity: Θ(1)
+	// Best case: Theta(1)
+	// Worst case: Theta(1)
+	// Total complexity: O(1)
 	return ListIterator(*this);
 }
 
 TElem IteratedList::getElement(ListIterator pos) const {
 	//TODO - Implementation
-	// Best case: Θ(1)
-	// Worst case: Θ(1)
-	// Total complexity: Θ(1)
+	// Best case: Theta(1)
+	// Worst case: Theta(1)
+	// Total complexity: O(1)
 	if (&pos.list != this || !pos.valid()) {
 		throw std::exception();
 	}
@@ -109,8 +109,8 @@ TElem IteratedList::getElement(ListIterator pos) const {
 
 TElem IteratedList::remove(ListIterator& pos) {
 	//TODO - Implementation
-	// Best case: Θ(1) - the removed element is the head
-	// Worst case: Θ(n) - the previous node must be found
+	// Best case: Theta(1) - the removed element is the head
+	// Worst case: Theta(n) - the previous node must be found
 	// Total complexity: O(n)
 	if (&pos.list != this || !pos.valid()) {
 		throw std::exception();
@@ -152,9 +152,9 @@ TElem IteratedList::remove(ListIterator& pos) {
 
 ListIterator IteratedList::search(TElem e) const{
 	//TODO - Implementation
-	// Best case: Θ(1) - the element is stored in the first node
-	// Worst case: Θ(n) - the element is last or does not exist
-	// Total complexity: O(n)
+	// Best case: Theta(1) - the element is stored in the first node
+	// Worst case: Theta(n) - the element is last or does not exist
+	// Total complexity: Theta(n)
 	ListIterator iterator(*this);
 	while (iterator.valid() && iterator.getCurrent() != e) {
 		iterator.next();
@@ -164,9 +164,9 @@ ListIterator IteratedList::search(TElem e) const{
 
 TElem IteratedList::setElement(ListIterator pos, TElem e) {
     //TODO - Implementation
-	// Best case: Θ(1)
-	// Worst case: Θ(1)
-	// Total complexity: Θ(1)
+	// Best case: Theta(1)
+	// Worst case: Theta(1)
+	// Total complexity: Theta(1)
 	if (&pos.list != this || !pos.valid()) {
 		throw std::exception();
 	}
@@ -178,9 +178,9 @@ TElem IteratedList::setElement(ListIterator pos, TElem e) {
 
 void IteratedList::addToPosition(ListIterator& pos, TElem e) {
     //TODO - Implementation
-	// Best case: Θ(1)
-	// Worst case: Θ(capacity) - resize is needed
-	// Total complexity: O(capacity)
+	// Best case: Theta(1)
+	// Worst case: Theta(capacity) - resize is needed
+	// Total complexity: Theta(capacity)
 	if (&pos.list != this || !pos.valid()) {
 		throw std::exception();
 	}
@@ -200,9 +200,9 @@ void IteratedList::addToPosition(ListIterator& pos, TElem e) {
 
 void IteratedList::addToBeginning(TElem e) {
 	//TODO - Implementation
-	// Best case: Θ(1)
-	// Worst case: Θ(capacity) - resize is needed
-	// Total complexity: O(capacity)
+	// Best case: Theta(1)
+	// Worst case: Theta(capacity) - resize is needed
+	// Total complexity: Theta(capacity)
 	int newPosition = this->allocatePosition();
 	this->elems[newPosition] = e;
 	this->next[newPosition] = this->head;
@@ -217,8 +217,8 @@ void IteratedList::addToBeginning(TElem e) {
 
 void IteratedList::addToEnd(TElem e) {
 	//TODO - Implementation
-	// Best case: Θ(1)
-	// Worst case: Θ(capacity) - resize is needed
+	// Best case: Theta(1)
+	// Worst case: Theta(capacity) - resize is needed
 	// Total complexity: O(capacity)
 	int newPosition = this->allocatePosition();
 	this->elems[newPosition] = e;
@@ -238,9 +238,9 @@ void IteratedList::addToEnd(TElem e) {
 
 IteratedList::~IteratedList() {
 	//TODO - Implementation
-	// Best case: Θ(1)
-	// Worst case: Θ(1)
-	// Total complexity: Θ(1)
+	// Best case: Theta(1)
+	// Worst case: Theta(1)
+	// Total complexity: Theta(1)
 	delete[] this->elems;
 	delete[] this->next;
 }
