@@ -20,8 +20,7 @@ void MapIterator::first() {
 	//TODO - Implementation
 	this->currentPosition = 0;
 
-	while (this->currentPosition < this->map.capacity &&
-		   this->map.states[this->currentPosition] != Map::OCCUPIED) {
+	while (this->currentPosition < this->map.capacity && this->map.states[this->currentPosition] != Map::OCCUPIED) {
 		this->currentPosition++;
 		   }
 }

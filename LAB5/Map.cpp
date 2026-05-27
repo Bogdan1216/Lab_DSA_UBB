@@ -116,7 +116,7 @@ Map::~Map() {
 
 // Best case: Theta(1) - the key is found or inserted on the first probed position
 // Worst case: Theta(capacity) without resize, Theta(capacity * newCapacity) with resize
-// Total complexity: O(capacity * newCapacity), amortized O(1) when there are few collisions
+// Total complexity: O(capacity * newCapacity)
 TValue Map::add(TKey c, TValue v){
 	//TODO - Implementation
 	if ((double)(this->numberOfPairs + 1) / this->capacity > this->maximumLoadFactor) {
@@ -170,7 +170,7 @@ TValue Map::add(TKey c, TValue v){
 // Total complexity: O(capacity)
 TValue Map::search(TKey c) const{
 	//TODO - Implementation
-	int hashPosition = this->hashFunction(c);
+	int hashPosition = this->hashFunction(c);//initial position
 
 	for (int i = 0; i < this->capacity; i++) {
 		int position = (hashPosition + i * i) % this->capacity;
@@ -193,7 +193,7 @@ TValue Map::search(TKey c) const{
 // Total complexity: O(capacity)
 TValue Map::remove(TKey c){
 	//TODO - Implementation
-	int hashPosition = this->hashFunction(c);
+	int hashPosition = this->hashFunction(c);//initial position
 
 	for (int i = 0; i < this->capacity; i++) {
 		int position = (hashPosition + i * i) % this->capacity;
@@ -234,7 +234,7 @@ bool Map::isEmpty() const{
 
 MapIterator Map::iterator() const {
 	return MapIterator(*this);
-}	
+}
 
 
 
