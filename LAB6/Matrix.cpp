@@ -12,6 +12,7 @@ bool Matrix::validPosition(int i, int j) const {
 // Best case: Theta(1)
 // Worst case: Theta(1)
 // Total complexity: Theta(1)
+// decide if we go left or right in bst (-1 left) (1 right)( 0 found)
 int Matrix::comparePosition(int line1, int column1, int line2, int column2) const {
 	if (line1 < line2) {
 		return -1;
